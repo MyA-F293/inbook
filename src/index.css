@@ -1,0 +1,184 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-panel: var(--panel);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Cool alabaster studio palette (Light Mode) */
+  --background: oklch(0.966 0.005 256);
+  --foreground: oklch(0.185 0.015 258);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.185 0.015 258);
+  --panel: oklch(0.992 0.002 256);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.185 0.015 258);
+  --primary: oklch(0.51 0.195 256);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.935 0.008 256);
+  --secondary-foreground: oklch(0.22 0.015 258);
+  --muted: oklch(0.942 0.006 256);
+  --muted-foreground: oklch(0.465 0.016 258);
+  --accent: oklch(0.932 0.016 256);
+  --accent-foreground: oklch(0.175 0.015 258);
+  --destructive: oklch(0.55 0.21 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.885 0.009 256);
+  --input: oklch(0.978 0.004 256);
+  --ring: oklch(0.51 0.195 256);
+
+  --shadow-overlay: 0 10px 28px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-tooltip: 0 6px 18px rgba(15, 23, 42, 0.12), 0 1px 4px rgba(15, 23, 42, 0.06);
+  --shadow-dialog: 0 22px 54px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.08);
+  --scrollbar-thumb: oklch(0.8 0.009 256);
+  --scrollbar-thumb-hover: oklch(0.68 0.012 256);
+
+  color-scheme: light;
+}
+
+.dark {
+  /* Deep obsidian studio palette with refined editorial sapphire accent (Dark Mode) */
+  --background: oklch(0.145 0.01 258);
+  --foreground: oklch(0.955 0.005 258);
+  --card: oklch(0.192 0.011 258);
+  --card-foreground: oklch(0.955 0.005 258);
+  --panel: oklch(0.172 0.01 258);
+  --popover: oklch(0.21 0.012 258);
+  --popover-foreground: oklch(0.96 0.004 258);
+  --primary: oklch(0.62 0.185 256);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.24 0.012 258);
+  --secondary-foreground: oklch(0.94 0.005 258);
+  --muted: oklch(0.215 0.011 258);
+  --muted-foreground: oklch(0.68 0.012 258);
+  --accent: oklch(0.25 0.022 256);
+  --accent-foreground: oklch(0.97 0.004 258);
+  --destructive: oklch(0.64 0.2 24);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.265 0.012 258);
+  --input: oklch(0.235 0.012 258);
+  --ring: oklch(0.62 0.185 256);
+
+  --shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-tooltip: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --scrollbar-thumb: oklch(0.32 0.012 258);
+  --scrollbar-thumb-hover: oklch(0.42 0.015 258);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  /* Subtle modern scrollbars for dense studio panels */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+}
+
+/* Area kerja kanvas: meja gambar abu dingin lembut (Light) & obsidian matte (Dark) */
+.canvas-surface {
+  background-color: #e6eaf0;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .canvas-surface {
+  background-color: #0b0c10;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+}
+
+/* Resize handle panel */
+.panel-handle {
+  position: relative;
+  width: 1px;
+  background: var(--border);
+  transition: background-color 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.panel-handle::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: -3px;
+  right: -3px;
+}
+
+.panel-handle:hover,
+.panel-handle[data-resize-handle-state='drag'] {
+  background: var(--primary);
+}
