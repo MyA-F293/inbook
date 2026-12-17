@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api-bolata/:path*",
+      "destination": "https://bolata.barrukab.go.id/api/:path*"
+    },
+    {
+      "source": "/((?!api-bolata/|assets/|favicon\\.svg|icons\\.svg).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

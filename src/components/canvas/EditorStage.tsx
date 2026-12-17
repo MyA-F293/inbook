@@ -182,12 +182,12 @@ export function EditorStage() {
         else useEditorStore.getState().undo();
         return;
       }
-      if (mod && key === 'y') {
+      if (mod && !e.altKey && !e.shiftKey && key === 'y') {
         e.preventDefault();
         useEditorStore.getState().redo();
         return;
       }
-      if (mod && key === 's') {
+      if (mod && !e.altKey && !e.shiftKey && key === 's') {
         e.preventDefault();
         const s = useEditorStore.getState();
         const file = serializeProjectFile({
@@ -200,22 +200,22 @@ export function EditorStage() {
         s.showToast(`Proyek disimpan: ${filename}`, 'success');
         return;
       }
-      if (mod && key === 'i') {
+      if (mod && !e.altKey && !e.shiftKey && key === 'i') {
         e.preventDefault();
         useEditorStore.getState().openImportPublication();
         return;
       }
-      if (mod && e.shiftKey && key === 'e') {
+      if (mod && e.shiftKey && !e.altKey && key === 'e') {
         e.preventDefault();
         void exportPagePNG();
         return;
       }
-      if (mod && e.shiftKey && key === 'p') {
+      if (mod && e.shiftKey && !e.altKey && key === 'p') {
         e.preventDefault();
         void exportPagePDF();
         return;
       }
-      if (mod && key === 'd') {
+      if (mod && !e.altKey && !e.shiftKey && key === 'd') {
         const { selectedId: id, duplicateElement } = useEditorStore.getState();
         if (id) {
           e.preventDefault();
@@ -223,7 +223,7 @@ export function EditorStage() {
         }
         return;
       }
-      if (mod && key === 'c') {
+      if (mod && !e.altKey && !e.shiftKey && key === 'c') {
         const { selectedId: id, copyElement } = useEditorStore.getState();
         if (id) {
           e.preventDefault();
@@ -231,7 +231,7 @@ export function EditorStage() {
         }
         return;
       }
-      if (mod && key === 'v') {
+      if (mod && !e.altKey && !e.shiftKey && key === 'v') {
         const { clipboard, pasteElement } = useEditorStore.getState();
         if (clipboard) {
           e.preventDefault();
@@ -239,27 +239,27 @@ export function EditorStage() {
         }
         return;
       }
-      if (mod && e.key === '0') {
+      if (mod && !e.altKey && !e.shiftKey && e.key === '0') {
         e.preventDefault();
         useEditorStore.getState().fitView();
         return;
       }
-      if (mod && (e.key === '=' || e.key === '+')) {
+      if (mod && !e.altKey && (e.key === '=' || e.key === '+')) {
         e.preventDefault();
         useEditorStore.getState().zoomBy(1.2);
         return;
       }
-      if (mod && e.key === '-') {
+      if (mod && !e.altKey && e.key === '-') {
         e.preventDefault();
         useEditorStore.getState().zoomBy(1 / 1.2);
         return;
       }
-      if (mod && (e.key === '\\' || e.code === 'Backslash')) {
+      if (mod && !e.altKey && !e.shiftKey && (e.key === '\\' || e.code === 'Backslash')) {
         e.preventDefault();
         useWorkspaceStore.getState().toggleFocusMode();
         return;
       }
-      if (mod && key === 'b') {
+      if (mod && !e.altKey && !e.shiftKey && key === 'b') {
         e.preventDefault();
         useWorkspaceStore.getState().toggleLeftPanel();
         return;
@@ -498,7 +498,6 @@ export function EditorStage() {
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp}
           onClick={handleStageClick}
-          onContextMenu={(e) => e.evt.preventDefault()}
         >
           <Layer>
             {/* Companion facing page in Spread Mode */}

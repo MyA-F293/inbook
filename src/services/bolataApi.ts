@@ -118,6 +118,12 @@ const normalizeBaseUrl = (baseUrl?: string) =>
 export async function fetchBolataCatalog(baseUrl?: string): Promise<BolataDataset[]> {
   const response = await fetch(`${normalizeBaseUrl(baseUrl)}/datasets_get.php`);
   if (!response.ok) throw new Error(`Gagal mengambil katalog Bolata (${response.status})`);
+  const contentType = response.headers.get('content-type') ?? '';
+  if (!contentType.toLowerCase().includes('json')) {
+    throw new Error(
+      'Endpoint /api-bolata tidak mengembalikan JSON. Pastikan konfigurasi proxy (vercel.json / reverse proxy) aktif di hosting.',
+    );
+  }
   const payload: unknown = await response.json();
   return normalizeBolataCatalog(payload);
 }
